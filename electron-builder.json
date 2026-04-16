@@ -2,6 +2,7 @@
   "appId": "com.scholardesk.app",
   "productName": "ScholarDesk",
   "copyright": "Copyright © 2025",
+  "publish": null,
   "directories": {
     "buildResources": "resources",
     "output": "release"
