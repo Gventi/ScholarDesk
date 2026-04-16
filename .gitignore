@@ -1,0 +1,16 @@
+node_modules/
+out/
+release/
+*.blockmap
+builder-debug.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+
+# Claude Code local settings
+.claude/

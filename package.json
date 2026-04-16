@@ -1,0 +1,51 @@
+{
+  "name": "scholardesk",
+  "version": "1.3.0",
+  "description": "Research PDF Organizer & Analyzer",
+  "author": "ScholarDesk",
+  "license": "MIT",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "postinstall": "electron-builder install-app-deps",
+    "setup-icons": "node scripts/setup-icons.js",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist": "npm run build && electron-builder",
+    "dist:mac-zip": "node scripts/prepare-mac-zip.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "docx": "^9.6.1",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.577.0",
+    "openai": "^6.34.0",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^4.9.155",
+    "recharts": "^3.8.0",
+    "sql.js": "^1.12.0",
+    "uuid": "^11.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "postcss": "^8.4.49",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.0"
+  }
+}

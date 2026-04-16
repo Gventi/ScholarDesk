@@ -1,0 +1,60 @@
+name: Build Installers
+
+# Runs on every version tag push (e.g. git tag v1.0.1 && git push --tags)
+# or manually from the GitHub Actions tab.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate placeholder icons (if resources/ absent)
+        run: node scripts/setup-icons.js
+
+      - name: Build & package (Windows)
+        run: npm run dist:win
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScholarDesk-Windows
+          path: release/*.exe
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate placeholder icons (if resources/ absent)
+        run: node scripts/setup-icons.js
+
+      - name: Build & package (macOS)
+        run: npm run dist:mac
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScholarDesk-Mac
+          path: release/*.dmg

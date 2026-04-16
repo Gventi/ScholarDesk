@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 dark:text-gray-100;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+  }
+}
+
+@layer components {
+  .scholar-card {
+    @apply bg-white dark:bg-scholar-dark-surface rounded-[6px] border border-scholar-border dark:border-scholar-dark-border shadow-sm;
+  }
+
+  .scholar-btn-primary {
+    @apply bg-scholar-navy dark:bg-scholar-navy-light text-white px-4 py-2 rounded-lg text-sm font-medium
+           hover:bg-opacity-90 transition-colors duration-150 flex items-center gap-2;
+  }
+
+  .scholar-btn-secondary {
+    @apply bg-transparent text-scholar-navy dark:text-scholar-navy-light border border-scholar-border dark:border-scholar-dark-border
+           px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150
+           flex items-center gap-2;
+  }
+
+  .scholar-input {
+    @apply bg-white dark:bg-scholar-dark-surface border border-scholar-border dark:border-scholar-dark-border
+           rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-scholar-navy/30 dark:focus:ring-scholar-navy-light/30
+           placeholder:text-gray-400 dark:placeholder:text-gray-500 transition-shadow duration-150;
+  }
+}
